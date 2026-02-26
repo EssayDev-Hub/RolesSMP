@@ -1,0 +1,12 @@
+name: AntiAdminAbuse
+version: 1.0
+main: com.writtenessay.antiadminabuse.AntiAdminAbuse
+api-version: "1.21"
+author: WrittenEssay
+description: Logs admin commands to Discord and provides in‑game configuration
+softdepend: [PlaceholderAPI]
+commands:
+  antiadminabuse:
+    description: Main plugin command
+    usage: /<command> [reload]
+    aliases: [aaa]

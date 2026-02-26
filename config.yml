@@ -1,0 +1,78 @@
+#  ███████╗███████╗███████╗ █████╗ ██╗   ██╗
+#  ██╔════╝██╔════╝██╔════╝██╔══██╗╚██╗ ██╔╝
+#  █████╗  ███████╗███████╗███████║ ╚████╔╝
+#  ██╔══╝  ╚════██║╚════██║██╔══██║  ╚██╔╝
+#  ███████╗███████║███████║██║  ██║   ██║
+#  ╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝   ╚═╝
+#
+# -----------------------------------------
+
+# Discord Webhook URL
+# Get this from Discord: Channel Settings -> Integrations -> Webhooks -> Copy URL
+discord:
+  webhook-url: "WEBHOOK_URL_HERE"
+
+  # Discord server invite link (displayed to non-ops)
+  server-link: "https://discord.gg/example"
+
+  # Whether to send messages as embeds (true) or plain text (false)
+  use-embed: true
+
+  # Send a notification to Discord when a setting is toggled in-game
+  send-updates: true
+
+  # Embed title (only used if use-embed is true)
+  embed-title: "Anti Admin Abuse Logger"
+
+  # Embed color in decimal format (16711680 = red)
+  embed-color: 16711680
+
+  # Custom message formats for plain text mode (only used if use-embed is false)
+  # You can use:
+  #   - {player}, {command}, {from}, {to}, {item}, {amount} (depending on event)
+  #   - PlaceholderAPI placeholders (e.g., %player_displayname%) if PlaceholderAPI is installed
+  #   - \n for new lines
+  message-formats:
+    command: "**Admin Command Used**\nPlayer: {player}\nCommand: `{command}`"
+    gamemode: "**Gamemode Change**\nPlayer: {player}\nFrom: {from}\nTo: {to}"
+    creative-take: "**Creative Item Taken**\nPlayer: {player}\nItem: {item}\nAmount: {amount}"
+
+# Log console commands to Discord?
+log-console: true
+
+# Enable debug messages in console? (Set to false for minimal console output)
+debug: false
+
+# Commands to ignore (won't be logged) – still available in config for advanced users
+ignore-commands:
+  - "/help"
+  - "/list"
+  - "/me"
+  - "/msg"
+  - "/tell"
+  - "/w"
+  - "/ping"
+  - "/tps"
+  - "/gc"
+  - "/version"
+  - "/plugins"
+  - "/pl"
+
+# Broadcast settings for in-game alerts
+broadcast:
+  # Whether to broadcast operator commands to all players
+  command:
+    enabled: true
+    # Broadcast message format. Use {player} for player name, {command} for the command.
+    # Supports color codes using & (e.g., &c for red)
+    format: "&c[Admin] &f{player} used command: &e{command}"
+
+# Disable admin abuse mode
+# When true, operators are prevented from using any command that is not normally accessible to non‑operators,
+# and all players (except spectators) are forced to survival mode every 5 ticks.
+# NOTE: This feature requires a server restart to take full effect after toggling.
+disable-admin-abuse: false
+# Optional message sent to the operator when their command is blocked by this mode
+blocked-command-message: "&cAdmin abuse prevention: you cannot use that command."
+# Message sent to a player when their gamemode is forced back to survival
+forced-gamemode-message: "&eYour gamemode was reset to survival (admin abuse prevention)."
